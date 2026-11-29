@@ -104,10 +104,19 @@
 <body>
 
   <!-- 1. Barra Promocional Superior Estilo Cuadrofilia -->
-  <div class="promo-bar" style="background-color: #ff0000; color: #ffffff; text-align: center; padding: 5px 0;">
-    <span><i class="fas fa-check-circle"></i> 360 Digital</span>
-    <span><i class="fas fa-credit-card"></i> Publicidad - Marketing & Desarrolo Digital</span>
-    <span><i class="fas fa-truck"></i> ¡Compra y Paga al Recibir!</span>
+  <div class="promo-bar" aria-label="Novedades de 360 Digital">
+    <div class="promo-track">
+      <div class="promo-message-group">
+        <span><i class="fas fa-check-circle" aria-hidden="true"></i> 360 Digital</span>
+        <span><i class="fas fa-credit-card" aria-hidden="true"></i> Publicidad · Marketing · Desarrollo Digital</span>
+        <span><i class="fas fa-truck" aria-hidden="true"></i> ¡Compra y paga al recibir!</span>
+      </div>
+      <div class="promo-message-group" aria-hidden="true">
+        <span><i class="fas fa-check-circle"></i> 360 Digital</span>
+        <span><i class="fas fa-credit-card"></i> Publicidad · Marketing · Desarrollo Digital</span>
+        <span><i class="fas fa-truck"></i> ¡Compra y paga al recibir!</span>
+      </div>
+    </div>
   </div>
 
 <!-- 2. Header / Navbar Principal -->
@@ -141,8 +150,8 @@
         <li><a href="#" class="nav-link active" data-filter="etiqueta" data-value="todas">todas las categorias</a></li>
 
         <li class="dropdown">
-          <a href="#" class="nav-link" aria-haspopup="true">Catálogo <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
-          <ul class="dropdown-menu" aria-label="Filtrar por número de piezas">
+          <a href="#" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="catalog-dropdown-menu">Catálogo <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+          <ul class="dropdown-menu" id="catalog-dropdown-menu" aria-label="Filtrar por número de piezas">
             <li><a href="#" class="btn-filter" data-filter="piezas" data-value="todas">Ver Todos</a></li>
             <li><a href="#" class="btn-filter" data-filter="piezas" data-value="1">1 Pieza</a></li>
             <li><a href="#" class="btn-filter" data-filter="piezas" data-value="3">Trípticos (3 Piezas)</a></li>
@@ -154,7 +163,7 @@
         </li>
 
         <li class="dropdown">
-          <a href="#" class="nav-link" aria-haspopup="true">Categorías <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+          <a href="#" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-categorias">Categorías <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
           <ul class="dropdown-menu" id="dropdown-categorias" aria-label="Filtrar por categoría">
             <!-- Se llena dinámicamente desde app.js (incluyendo "Todas las categorías") -->
           </ul>
@@ -256,6 +265,46 @@
   </div>
 </footer>
 
+  <a class="whatsapp-float" href="https://wa.me/573173562745?text=%C2%A1Hola%20360%20Digital!%20Necesito%20ayuda%20con%20un%20cuadro." target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp, estamos aquí para ayudarte">
+    <span class="whatsapp-float-label"><span>¿Necesitas ayuda?</span><strong>Escríbenos</strong></span>
+    <span class="whatsapp-float-icon" aria-hidden="true"><i class="fab fa-whatsapp"></i></span>
+  </a>
+
+  <script>
+    (() => {
+      const nav = document.querySelector('.main-nav');
+      if (!nav) return;
+
+      function closeDropdowns(except = null) {
+        nav.querySelectorAll('.dropdown.is-open').forEach(item => {
+          if (item === except) return;
+          item.classList.remove('is-open');
+          item.querySelector('.dropdown-toggle')?.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      nav.addEventListener('click', event => {
+        const toggle = event.target.closest('.dropdown-toggle');
+        if (toggle && window.matchMedia('(max-width: 768px)').matches) {
+          event.preventDefault();
+          const item = toggle.closest('.dropdown');
+          const willOpen = !item.classList.contains('is-open');
+          closeDropdowns(item);
+          item.classList.toggle('is-open', willOpen);
+          toggle.setAttribute('aria-expanded', String(willOpen));
+          return;
+        }
+
+        if (event.target.closest('[data-filter]') && window.matchMedia('(max-width: 768px)').matches) {
+          closeDropdowns();
+        }
+      });
+
+      document.addEventListener('click', event => {
+        if (!event.target.closest('.main-nav')) closeDropdowns();
+      });
+    })();
+  </script>
   <script src="app.js"></script>
 </body>
 
