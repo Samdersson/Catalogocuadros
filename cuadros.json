@@ -3,6 +3,17 @@
     {
       "tipo": "sin_luz",
       "piezas": 3,
+      "id": "1545",
+      "titulo": "motivacional Religioso",
+      "descripcion": "cuadros religiosos",
+      "imagen": "imagenes/gemini_generated_image_hgo7jphgo7jphgo7.jfif",
+      "etiquetas": [
+        "religiosos"
+      ]
+    },
+    {
+      "tipo": "sin_luz",
+      "piezas": 3,
       "imagen": "imagenes/gemini_generated_image_361e81361e81361e.jfif",
       "id": "00214",
       "titulo": "Coneja Baby con Inicial ",
