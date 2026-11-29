@@ -3,6 +3,17 @@
     {
       "tipo": "sin_luz",
       "piezas": 3,
+      "imagen": "imagenes/gemini_generated_image_361e81361e81361e.jfif",
+      "id": "00214",
+      "titulo": "Coneja Baby con Inicial ",
+      "descripcion": "cuadros decorativos",
+      "etiquetas": [
+        "infantil"
+      ]
+    },
+    {
+      "tipo": "sin_luz",
+      "piezas": 3,
       "titulo": "Guerreras K-Pop",
       "id": "24563",
       "descripcion": "cuadros K-Pop",
