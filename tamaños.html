@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Elige el tamaño de tu cuadro personalizado y visualiza cómo quedaría con tu imagen.">
+  <title>Tamaños para cuadros personalizados | 360 Digital</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="Iconos/web site.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="sizes-page">
+  <header class="main-header">
+    <div class="header-container">
+      <a href="index.html" class="logo" aria-label="360 Digital, volver al catálogo">
+        <span class="logo-text"><span class="logo-brand">360</span><span>Digital</span></span>
+      </a>
+      <a class="sizes-back-link" href="index.html">← Volver al catálogo</a>
+    </div>
+  </header>
+
+  <main class="sizes-main">
+    <section class="sizes-intro">
+      <p class="sizes-eyebrow">Tu idea, en el tamaño perfecto</p>
+      <h1>Diseña tu cuadro personalizado</h1>
+      <p>Explora nuestras medidas, carga tu imagen y mira una aproximación de cómo se vería tu cuadro.</p>
+    </section>
+
+    <section class="sizes-reference" aria-labelledby="sizes-reference-title">
+      <div class="sizes-section-heading">
+        <div><p class="sizes-eyebrow">Medidas y precios</p><h2 id="sizes-reference-title">Tamaños que manejamos</h2></div>
+        <p>Selecciona una medida en las tarjetas para empezar tu vista previa.</p>
+      </div>
+      <div class="sizes-reference-grid">
+        <figure><img src="imagenes/tama%C3%B1os/CUADROS%20PEQUE%C3%91OS.jpg" alt="Tabla de tamaños y precios de cuadros pequeños" loading="lazy"><figcaption>Cuadros pequeños</figcaption></figure>
+        <figure><img src="imagenes/tama%C3%B1os/CUADROS%20GRANDES.jpg" alt="Tabla de tamaños y precios de cuadros grandes" loading="lazy"><figcaption>Cuadros grandes</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="customizer" aria-labelledby="customizer-title">
+      <div class="sizes-section-heading">
+        <div><p class="sizes-eyebrow">Paso 1</p><h2 id="customizer-title">Elige una medida</h2></div>
+        <p>Los valores solo equivalen al producto; el valor del envío se confirma por WhatsApp.</p>
+      </div>
+      <div class="size-options" id="size-options" aria-label="Medidas disponibles"></div>
+
+      <div class="customizer-layout">
+        <div class="customizer-controls">
+          <div class="customizer-field">
+            <span class="customizer-label">Paso 2 · Orientación</span>
+            <div class="orientation-options" role="group" aria-label="Orientación del cuadro">
+              <button type="button" class="orientation-button is-active" data-orientation="vertical" aria-pressed="true">↕ Vertical</button>
+              <button type="button" class="orientation-button" data-orientation="horizontal" aria-pressed="false">↔ Horizontal</button>
+            </div>
+          </div>
+          <div class="customizer-field">
+            <label class="customizer-label" for="customer-image">Paso 3 · Tu imagen</label>
+            <label class="upload-button" for="customer-image"><span aria-hidden="true">＋</span> Seleccionar imagen</label>
+            <input id="customer-image" class="visually-hidden-input" type="file" accept="image/*">
+            <p class="upload-hint" id="upload-hint">JPG, PNG o WebP. La imagen se procesa en este dispositivo.</p>
+          </div>
+          <button type="button" class="customizer-whatsapp" id="confirm-design" disabled>Continuar por WhatsApp <span aria-hidden="true">→</span></button>
+          <p class="whatsapp-note">WhatsApp no adjunta archivos desde un enlace. Después de abrir el chat, adjunta allí la misma imagen que elegiste.</p>
+        </div>
+
+        <div class="preview-panel">
+          <div class="preview-heading"><div><p class="sizes-eyebrow">Vista aproximada</p><h3>Así podría verse</h3></div><span id="preview-size-label">Selecciona una medida</span></div>
+          <div class="preview-stage">
+            <div class="frame-preview" id="frame-preview" aria-label="Vista previa del cuadro">
+              <img id="preview-image" alt="Vista previa del diseño. Puedes arrastrarlo para ajustar el encuadre." tabindex="0" hidden>
+              <div class="preview-placeholder" id="preview-placeholder"><span aria-hidden="true">▧</span><strong>Tu diseño aparecerá aquí</strong><small>Elige una medida y carga tu imagen</small></div>
+            </div>
+          </div>
+          <div class="image-position-controls" id="image-position-controls" hidden>
+            <p>Arrastra la imagen dentro del cuadro para ajustar el encuadre.</p>
+            <button type="button" id="center-image" class="center-image-button">Centrar imagen</button>
+          </div>
+          <p class="preview-disclaimer">La previsualización es orientativa. El encuadre final puede variar según la imagen.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-container"><p class="footer-text">360 Digital · Cuadros personalizados</p><a class="btn-dev-social btn-whatsapp" href="https://wa.me/573173562745">Contactar por WhatsApp</a></div></footer>
+
+  <script>
+    (() => {
+      const phone = '573173562745';
+      const medidas = [
+        { nombre: '20 × 30 cm', ancho: 20, alto: 30, precio: '$25.000' },
+        { nombre: '30 × 30 cm', ancho: 30, alto: 30, precio: '$30.000' },
+        { nombre: '30 × 40 cm', ancho: 30, alto: 40, precio: '$40.000' },
+        { nombre: '40 × 40 cm', ancho: 40, alto: 40, precio: '$55.000' },
+        { nombre: '40 × 50 cm', ancho: 40, alto: 50, precio: '$70.000' },
+        { nombre: '50 × 60 cm', ancho: 50, alto: 60, precio: '$85.000' },
+        { nombre: '50 × 70 cm', ancho: 50, alto: 70, precio: '$100.000' },
+        { nombre: '60 × 70 cm', ancho: 60, alto: 70, precio: '$128.000' },
+        { nombre: '40 × 90 cm', ancho: 40, alto: 90, precio: '$120.000' },
+        { nombre: '50 × 100 cm', ancho: 50, alto: 100, precio: '$150.000' },
+        { nombre: '60 × 100 cm', ancho: 60, alto: 100, precio: '$170.000' },
+        { nombre: '70 × 120 cm', ancho: 70, alto: 120, precio: '$200.000' },
+        { nombre: '140 × 80 cm', ancho: 140, alto: 80, precio: '$250.000' }
+      ];
+      const options = document.getElementById('size-options');
+      const frame = document.getElementById('frame-preview');
+      const previewImage = document.getElementById('preview-image');
+      const placeholder = document.getElementById('preview-placeholder');
+      const uploadInput = document.getElementById('customer-image');
+      const uploadHint = document.getElementById('upload-hint');
+      const confirmButton = document.getElementById('confirm-design');
+      const sizeLabel = document.getElementById('preview-size-label');
+      let selectedSize = null;
+      let orientation = 'vertical';
+      let imageName = '';
+      let imageUrl = '';
+      let imagePosition = { x: 50, y: 50 };
+      let dragStart = null;
+
+      medidas.forEach((medida, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'size-option';
+        button.setAttribute('aria-pressed', 'false');
+        button.innerHTML = `<strong>${medida.nombre}</strong><span>${medida.precio}</span>`;
+        button.addEventListener('click', () => {
+          selectedSize = medida;
+          options.querySelectorAll('.size-option').forEach(option => {
+            const active = option === button;
+            option.classList.toggle('is-active', active);
+            option.setAttribute('aria-pressed', String(active));
+          });
+          updatePreview();
+        });
+        button.dataset.index = index;
+        options.appendChild(button);
+      });
+
+      function updatePreview() {
+        // Mantener una forma de ejemplo visible incluso antes de elegir medida.
+        const baseWidth = selectedSize ? selectedSize.ancho : 40;
+        const baseHeight = selectedSize ? selectedSize.alto : 60;
+        const width = orientation === 'vertical' ? baseWidth : baseHeight;
+        const height = orientation === 'vertical' ? baseHeight : baseWidth;
+        const stage = frame.parentElement;
+        const maxHeight = window.innerWidth <= 440 ? 235 : 290;
+        const maxWidth = Math.max(120, Math.min(370, stage.clientWidth - 48));
+        const scale = Math.min(maxHeight / height, maxWidth / width);
+        frame.style.width = `${Math.max(80, width * scale)}px`;
+        frame.style.height = `${Math.max(80, height * scale)}px`;
+        frame.style.aspectRatio = `${width} / ${height}`;
+        sizeLabel.textContent = selectedSize
+          ? `${orientation === 'vertical' ? 'Vertical' : 'Horizontal'} · ${width} × ${height} cm · ${selectedSize.precio}`
+          : `Vista de ejemplo · ${orientation === 'vertical' ? 'Vertical' : 'Horizontal'}`;
+        confirmButton.disabled = !uploadInput.files?.[0];
+      }
+
+      document.querySelectorAll('.orientation-button').forEach(button => {
+        button.addEventListener('click', () => {
+          orientation = button.dataset.orientation;
+          document.querySelectorAll('.orientation-button').forEach(item => {
+            const active = item === button;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-pressed', String(active));
+          });
+          updatePreview();
+        });
+      });
+      window.addEventListener('resize', updatePreview);
+
+      function applyImagePosition() {
+        previewImage.style.objectPosition = `${imagePosition.x}% ${imagePosition.y}%`;
+      }
+
+      previewImage.addEventListener('pointerdown', event => {
+        if (previewImage.hidden) return;
+        event.preventDefault();
+        previewImage.setPointerCapture(event.pointerId);
+        dragStart = { x: event.clientX, y: event.clientY };
+        previewImage.classList.add('is-dragging');
+      });
+      previewImage.addEventListener('pointermove', event => {
+        if (!dragStart) return;
+        const rect = frame.getBoundingClientRect();
+        imagePosition.x = Math.max(0, Math.min(100, imagePosition.x - (event.clientX - dragStart.x) / rect.width * 100));
+        imagePosition.y = Math.max(0, Math.min(100, imagePosition.y - (event.clientY - dragStart.y) / rect.height * 100));
+        dragStart = { x: event.clientX, y: event.clientY };
+        applyImagePosition();
+      });
+      const stopDragging = () => {
+        dragStart = null;
+        previewImage.classList.remove('is-dragging');
+      };
+      previewImage.addEventListener('pointerup', stopDragging);
+      previewImage.addEventListener('pointercancel', stopDragging);
+      previewImage.addEventListener('keydown', event => {
+        const step = event.shiftKey ? 10 : 3;
+        if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        if (event.key === 'ArrowLeft') imagePosition.x = Math.min(100, imagePosition.x + step);
+        if (event.key === 'ArrowRight') imagePosition.x = Math.max(0, imagePosition.x - step);
+        if (event.key === 'ArrowUp') imagePosition.y = Math.min(100, imagePosition.y + step);
+        if (event.key === 'ArrowDown') imagePosition.y = Math.max(0, imagePosition.y - step);
+        applyImagePosition();
+      });
+      document.getElementById('center-image').addEventListener('click', () => {
+        imagePosition = { x: 50, y: 50 };
+        applyImagePosition();
+      });
+
+      uploadInput.addEventListener('change', () => {
+        const file = uploadInput.files && uploadInput.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          uploadHint.textContent = 'Elige un archivo de imagen válido.';
+          uploadInput.value = '';
+          return;
+        }
+        if (imageUrl) URL.revokeObjectURL(imageUrl);
+        imageUrl = URL.createObjectURL(file);
+        imageName = file.name;
+        imagePosition = { x: 50, y: 50 };
+        previewImage.src = imageUrl;
+        applyImagePosition();
+        previewImage.hidden = false;
+        placeholder.hidden = true;
+        document.getElementById('image-position-controls').hidden = false;
+        uploadHint.textContent = `Imagen seleccionada: ${imageName}`;
+        confirmButton.disabled = !selectedSize;
+      });
+
+      confirmButton.addEventListener('click', () => {
+        if (!selectedSize || !uploadInput.files?.[0]) return;
+        const width = orientation === 'vertical' ? selectedSize.ancho : selectedSize.alto;
+        const height = orientation === 'vertical' ? selectedSize.alto : selectedSize.ancho;
+        const message = `¡Hola 360 Digital! Quiero solicitar un cuadro personalizado.\n\nMedida: ${width} × ${height} cm\nOrientación: ${orientation === 'vertical' ? 'Vertical' : 'Horizontal'}\nPrecio de referencia: ${selectedSize.precio}\nImagen de diseño: ${imageName}\n\nAdjuntaré esta imagen en el chat para que puedan revisar el diseño.`;
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
+</body>
+</html>
