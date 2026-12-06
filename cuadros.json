@@ -1,6 +1,17 @@
 {
   "cuadros": [
     {
+      "tipo": "con_luz",
+      "piezas": 1,
+      "titulo": "Personalizados ",
+      "id": "00369",
+      "descripcion": "Cuadros neón ",
+      "imagen": "imagenes/85aef483-db20-4fdb-bf2f-e3ddd56af141.png",
+      "etiquetas": [
+        "Neon"
+      ]
+    },
+    {
       "tipo": "sin_luz",
       "piezas": 1,
       "id": "1254",
