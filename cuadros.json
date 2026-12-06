@@ -3,6 +3,18 @@
     {
       "tipo": "con_luz",
       "piezas": 1,
+      "id": "4548",
+      "titulo": "DOLAR TIO RICO 2",
+      "descripcion": "CUADROS NEON",
+      "imagen": "imagenes/7bdc6737-fa85-4983-a1f5-68ef55304e9d.png",
+      "etiquetas": [
+        "DOLAR",
+        "NEON"
+      ]
+    },
+    {
+      "tipo": "con_luz",
+      "piezas": 1,
       "titulo": "Personalizados ",
       "id": "00369",
       "descripcion": "Cuadros neón ",
