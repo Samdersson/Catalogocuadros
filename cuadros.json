@@ -3,6 +3,17 @@
     {
       "tipo": "con_luz",
       "piezas": 1,
+      "id": "93549",
+      "titulo": "Personalizados neón led ",
+      "descripcion": "Cuadros decorativos ",
+      "imagen": "imagenes/img_9865.jpeg",
+      "etiquetas": [
+        "Neón led "
+      ]
+    },
+    {
+      "tipo": "con_luz",
+      "piezas": 1,
       "id": "4548",
       "titulo": "DOLAR TIO RICO 2",
       "descripcion": "CUADROS NEON",
