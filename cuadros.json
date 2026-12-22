@@ -1,6 +1,17 @@
 {
   "cuadros": [
     {
+      "tipo": "con_luz",
+      "piezas": 1,
+      "id": "8456",
+      "titulo": "logo america led",
+      "descripcion": "cuadros de deportes",
+      "imagen": "imagenes/póster-neón-del-américa-de-cali.png",
+      "etiquetas": [
+        "Deportes"
+      ]
+    },
+    {
       "tipo": "sin_luz",
       "piezas": 1,
       "id": "2345",
