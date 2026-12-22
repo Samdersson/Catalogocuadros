@@ -1,6 +1,17 @@
 {
   "cuadros": [
     {
+      "tipo": "sin_luz",
+      "piezas": 1,
+      "id": "2345",
+      "titulo": "logo america",
+      "descripcion": "cuadros deportivos",
+      "imagen": "imagenes/póster-enmarcado-del-américa-en-la-pared.png",
+      "etiquetas": [
+        "deportes"
+      ]
+    },
+    {
       "tipo": "con_luz",
       "piezas": 1,
       "id": "93549",
